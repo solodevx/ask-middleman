@@ -2,13 +2,14 @@
 
 import { ArrowRight } from "lucide-react";
 import { useState } from "react";
-import { kinds, whatsappMessage } from "@/config/enquiry";
+import Link from "next/link";
+import { kinds } from "@/config/brands";
 import { site } from "@/config/site";
 
 const select = "finder-select min-h-12 w-full cursor-pointer appearance-none bg-transparent pr-7 text-lg font-semibold text-white outline-none";
 
 export function Finder() {
-  const [kind, setKind] = useState<string>(kinds[0].one);
+  const [kind, setKind] = useState<string>(kinds[0].href);
   const [city, setCity] = useState<string>(site.cities[0]);
 
   return (
@@ -16,7 +17,7 @@ export function Finder() {
       <label className="border-b border-white/40 focus-within:border-white">
         <span className="block text-sm text-white/75">I&apos;m looking for</span>
         <select value={kind} onChange={(event) => setKind(event.target.value)} className={select}>
-          {kinds.map((item) => <option key={item.id} value={item.one} className="bg-ash">{item.one}</option>)}
+          {kinds.map((item) => <option key={item.id} value={item.href} className="bg-ash">{item.one}</option>)}
         </select>
       </label>
       <label className="border-b border-white/40 focus-within:border-white">
@@ -25,9 +26,9 @@ export function Finder() {
           {site.cities.map((item) => <option key={item} className="bg-ash">{item}</option>)}
         </select>
       </label>
-      <a href={whatsappMessage(`Hello Darlington, I'm looking for ${kind} in ${city}.`)} className="button button-clay col-span-2 min-h-14 justify-center gap-3 sm:col-span-1">
-        Ask <ArrowRight aria-hidden className="size-5" />
-      </a>
+      <Link href={`${kind}&city=${city}`} className="button button-clay col-span-2 min-h-14 justify-center gap-3 sm:col-span-1">
+        Search <ArrowRight aria-hidden className="size-5" />
+      </Link>
     </div>
   );
 }

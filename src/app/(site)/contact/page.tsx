@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Title } from "@/components/site/Title";
+import { newTab } from "@/config/brands";
 import { site, socials } from "@/config/site";
 
 export const metadata: Metadata = { title: "Contact" };
@@ -26,7 +27,7 @@ export default function ContactPage() {
         <ul className="mt-9 max-w-[34rem] border-t border-line lg:mr-14">
           {ways.map((way) => (
             <li key={way.label}>
-              <a href={way.href} className="group flex min-h-16 flex-wrap items-center justify-between gap-x-6 border-b border-line py-3">
+              <a href={way.href} {...(way.href.startsWith("http") && newTab)} className="group flex min-h-16 flex-wrap items-center justify-between gap-x-6 border-b border-line py-3">
                 <span className="font-display text-2xl group-hover:underline">{way.label}</span>
                 <span className="break-all text-white/75">{way.value}</span>
               </a>

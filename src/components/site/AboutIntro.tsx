@@ -6,7 +6,7 @@ import { about } from "@/data/home";
 
 export function AboutIntro() {
   return (
-    <section className="relative overflow-hidden bg-ash py-20 lg:py-28">
+    <section className="relative overflow-hidden bg-ash py-12 lg:py-16">
       <div className="lg:grid lg:grid-cols-[38vw_1fr] lg:items-center">
         <div className="relative mr-[18%] lg:mr-0">
           <div className="absolute inset-x-0 bottom-0 top-[14%] bg-clay" />

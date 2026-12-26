@@ -138,10 +138,10 @@ export function Dashboard() {
                     </span>
                     <span className="min-w-0">
                       <span className="block truncate font-semibold">{item.title}</span>
-                      <span className="mt-1 block text-[15px] text-mist">{item.place}, {priceText(item)}</span>
+                      <span className="mt-1 block text-[15px] text-mist">{item.deals.join(", ")} in {item.place}, {priceText(item)}</span>
                     </span>
                     <span className="col-start-2 flex flex-wrap items-center gap-x-4 gap-y-2 sm:col-start-auto">
-                    <label className="flex min-h-11 cursor-pointer items-center gap-2 text-[15px]">
+                    {item.type !== "car" && <label className="flex min-h-11 cursor-pointer items-center gap-2 text-[15px]">
                       <input
                         type="checkbox"
                         checked={item.home}
@@ -151,7 +151,7 @@ export function Dashboard() {
                         className="size-5 accent-white"
                       />
                       On home page
-                    </label>
+                    </label>}
                     <label className="flex min-h-11 w-fit items-center gap-2 border border-line pl-3">
                       <span aria-hidden className={`size-2.5 rounded-full ${statusDot[item.status]}`} />
                       <span className="sr-only">Status of {item.title}</span>

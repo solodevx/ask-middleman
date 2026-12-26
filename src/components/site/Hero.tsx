@@ -2,6 +2,7 @@ import { MessageCircle } from "lucide-react";
 import Image from "next/image";
 import { Finder } from "@/components/site/Finder";
 import { PlaceholderTag } from "@/components/site/PlaceholderTag";
+import { newTab } from "@/config/brands";
 import { site } from "@/config/site";
 import { hero } from "@/data/home";
 
@@ -35,7 +36,7 @@ export function Hero() {
         </div>
         <div className="hero-finder"><Finder /></div>
       </div>
-      <a href={site.whatsapp} className="hero-ring group">
+      <a href={site.whatsapp} {...newTab} className="hero-ring group">
         <span className="hero-ring-dot"><MessageCircle aria-hidden className="size-6" /></span>
         <span className="font-semibold leading-snug">Ask me<br />on WhatsApp</span>
       </a>

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { Title } from "@/components/site/Title";
-import { kinds, whatsappMessage } from "@/config/enquiry";
+import { kinds, whatsappMessage } from "@/config/brands";
 import { site } from "@/config/site";
 
 const field = "mt-2 min-h-12 w-full border border-[#767676] bg-coal px-4 text-base font-normal text-white outline-none placeholder:text-white/55 focus:border-white";
@@ -20,7 +20,7 @@ export function ContactBand() {
     const lines = [`Hello Darlington, my name is ${read("name")}.`, `I'm looking for ${read("kind")} in ${read("city")}.`];
     if (read("budget")) lines.push(`My budget is ${read("budget")}.`);
     if (read("message")) lines.push(read("message"));
-    window.location.href = whatsappMessage(lines.join("\n"));
+    window.open(whatsappMessage(lines.join("\n")), "_blank", "noopener");
   }
 
   return (
@@ -28,7 +28,7 @@ export function ContactBand() {
       <div className="relative aspect-[5/4] lg:aspect-auto">
         <Image src="/placeholders/keys.webp" alt="A hand holding house keys at an open door" fill sizes="(min-width: 1024px) 85vw, 100vw" className="object-cover object-[45%_50%]" />
       </div>
-      <div className="relative z-10 px-5 pb-20 lg:py-24 lg:pl-14 lg:pr-16">
+      <div className="relative z-10 px-5 pb-12 lg:py-16 lg:pl-14 lg:pr-16">
         <Title lines={["Talk to me"]} className="-mt-[8vw] text-[14vw] lg:-ml-[9vw] lg:mt-0 lg:text-[min(7.4vw,7rem)]" />
         <form onSubmit={send} noValidate className="mt-8 grid max-w-[42rem] gap-5 sm:grid-cols-2">
           <label className="font-semibold">Your name<input name="name" autoComplete="name" className={field} /></label>

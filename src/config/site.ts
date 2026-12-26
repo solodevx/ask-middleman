@@ -11,46 +11,13 @@ export const site = {
   company: "The Exclusive Middleman Limited",
   companyNumber: "RC 8434407",
   cities: ["Benin", "Lagos", "Abuja", "Ogun"],
-  // Turn on when the client says yes to the car business
-  showCars: false,
+  // Off hides the car business everywhere. Ask the client before launch
+  showCars: true,
+  // Picture at the top of the land page: "valley" (hills and farmland) or "village" (Nigerian village and palm forest)
+  landPicture: "valley" as "valley" | "village",
   // Turn off once every stock photo is replaced
   showPlaceholderTags: true,
 } as const;
-
-export type Brand = {
-  name: string;
-  line: string;
-  href: string;
-};
-
-const allBrands: (Brand & { visible: boolean })[] = [
-  {
-    name: "The Exclusive Middleman",
-    line: "Land, houses and estates",
-    href: "/real-estate",
-    visible: true,
-  },
-  {
-    name: "D'Orvane Suites",
-    line: "Shortlet apartments",
-    href: "/suites",
-    visible: true,
-  },
-  {
-    name: "Pointier Autos",
-    line: "Cars, bought and sold through us",
-    href: "/autos",
-    visible: site.showCars,
-  },
-];
-
-export const brands: Brand[] = allBrands.filter((brand) => brand.visible);
-
-export const mainNav = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
-];
 
 export const socials = [
   { label: "Instagram", href: "https://www.instagram.com/exclusivemiddleman.ng" },

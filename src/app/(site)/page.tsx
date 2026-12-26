@@ -7,7 +7,6 @@ import { Kinds } from "@/components/site/Kinds";
 import { Listings } from "@/components/site/Listings";
 import { Questions } from "@/components/site/Questions";
 import { SellBand } from "@/components/site/SellBand";
-import { homeListings } from "@/data/home";
 
 export default function HomePage() {
   return (
@@ -17,7 +16,7 @@ export default function HomePage() {
       <AboutIntro />
       <RealEstateBand />
       <SuitesBand />
-      <Listings listings={homeListings} />
+      <Listings />
       <Cities />
       <SellBand />
       <Questions />

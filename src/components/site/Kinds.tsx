@@ -2,13 +2,13 @@ import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Title } from "@/components/site/Title";
-import { kinds } from "@/config/enquiry";
+import { kinds } from "@/config/brands";
 
 export function Kinds() {
   return (
-    <section id="looking-for" className="overflow-hidden bg-coal px-5 py-20 lg:px-16 lg:py-28">
+    <section id="looking-for" className="overflow-hidden bg-coal px-5 py-12 lg:px-16 lg:py-16">
       <Title lines={["Find your", "place"]} className="text-[13vw] lg:text-[min(6vw,5.6rem)]" />
-      <div className="kinds mt-10 lg:mt-14">
+      <div className="kinds mt-7 lg:mt-9">
         {kinds.map((kind) => (
           <Link key={kind.id} href={kind.href} className="kind group">
             <Image src={kind.image} alt="" fill sizes="(min-width: 1024px) 62vw, 95vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />

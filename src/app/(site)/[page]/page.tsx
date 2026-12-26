@@ -2,12 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Title } from "@/components/site/Title";
+import { newTab } from "@/config/brands";
 import { site } from "@/config/site";
 
 const pages: Record<string, string> = {
-  "real-estate": "The Exclusive Middleman",
-  suites: "D'Orvane Suites",
-  ...(site.showCars ? { autos: "Pointier Autos" } : {}),
   privacy: "Privacy",
   terms: "Terms",
 };
@@ -35,7 +33,7 @@ export default async function ComingPage({ params }: Props) {
         This page is being built. Until it opens, send Darlington a message and he will help you directly.
       </p>
       <div className="mt-8 flex flex-wrap gap-3">
-        <a href={site.whatsapp} className="button">
+        <a href={site.whatsapp} {...newTab} className="button">
           Chat on WhatsApp
         </a>
         <Link href="/" className="flex min-h-12 items-center border border-white/50 px-6 font-semibold hover:border-white">
