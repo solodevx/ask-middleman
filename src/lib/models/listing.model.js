@@ -1,4 +1,4 @@
-import mongoose from 'mongoose';
+import mongoose from "mongoose";
 
 const listingSchema = new mongoose.Schema(
   {
@@ -7,19 +7,19 @@ const listingSchema = new mongoose.Schema(
     description: { type: String, required: true },
     type: {
       type: String,
-      enum: ['house', 'flat', 'land'],
+      enum: ["house", "flat", "land"],
       required: true,
     },
     listingFor: {
       type: String,
-      enum: ['sale', 'rent'],
+      enum: ["sale", "rent"],
       required: true,
     },
     price: { type: Number, required: true },
     status: {
       type: String,
-      enum: ['active', 'pending', 'sold', 'rented', 'expired'],
-      default: 'active',
+      enum: ["active", "pending", "sold", "rented", "expired"],
+      default: "active",
     },
     bedrooms: { type: Number, default: 0 },
     bathrooms: { type: Number, default: 0 },
@@ -31,10 +31,6 @@ const listingSchema = new mongoose.Schema(
       city: { type: String, required: true },
       area: { type: String, required: true },
       address: { type: String, default: null },
-      coordinates: {
-        type: { type: String, enum: ['Point'], default: 'Point' },
-        coordinates: { type: [Number], default: null },
-      },
     },
     contact: {
       phone: { type: String, required: true },
@@ -44,19 +40,32 @@ const listingSchema = new mongoose.Schema(
     postedBy: { type: [String], required: true },
     views: { type: Number, default: 0 },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
-listingSchema.index({ 'location.coordinates': '2dsphere' });
-listingSchema.index({ status: 1, listingFor: 1, 'location.state': 1 });
+listingSchema.index({ status: 1, listingFor: 1, "location.state": 1 });
 listingSchema.index({ price: 1 });
 listingSchema.index({ createdAt: -1 });
 listingSchema.index({
-  title: 'text',
-  description: 'text',
-  'location.area': 'text',
+  title: "text",
+  description: "text",
+  location: {
+    state: { type: String, required: true },
+    city: { type: String, required: true },
+    area: { type: String, required: true },
+    address: { type: String, default: null },
+    coordinates: {
+      type: {
+        type: String,
+        enum: ["Point"],
+      },
+      coordinates: {
+        type: [Number],
+      },
+    },
+  },
 });
 
 const Listing =
-  mongoose.models.Listing || mongoose.model('Listing', listingSchema);
+  mongoose.models.Listing || mongoose.model("Listing", listingSchema);
 export default Listing;

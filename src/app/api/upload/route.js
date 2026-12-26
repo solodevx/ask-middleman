@@ -1,6 +1,6 @@
-import { NextResponse } from "next/server";
-import { v2 as cloudinary } from "cloudinary";
-import { auth } from "@/lib/auth";
+import { NextResponse } from 'next/server';
+import { v2 as cloudinary } from 'cloudinary';
+import { auth } from '@/lib/auth';
 
 cloudinary.config({
   cloud_name: process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME,
@@ -15,46 +15,47 @@ export async function POST(request) {
     });
 
     if (!session) {
-      return NextResponse.json({ error: "Unauthorised" }, { status: 401 });
+      return NextResponse.json({ error: 'Unauthorised' }, { status: 401 });
     }
 
     const formData = await request.formData();
-    const files = formData.getAll("images");
+    const files = formData.getAll('images');
 
     if (!files || files.length === 0) {
       return NextResponse.json(
-        { error: "No images provided" },
-        { status: 400 },
+        { error: 'No images provided' },
+        { status: 400 }
       );
     }
 
-    // Upload all images to Cloudinary
-    const uploadPromises = files.map(async (file) => {
+    // Upload one at a time — prevents memory overload on slow machines
+    const imageUrls = [];
+    for (const file of files) {
       const arrayBuffer = await file.arrayBuffer();
       const buffer = Buffer.from(arrayBuffer);
 
-      return new Promise((resolve, reject) => {
+      const url = await new Promise((resolve, reject) => {
         cloudinary.uploader
           .upload_stream(
             {
-              folder: "middleman-real-estate", // organises uploads in Cloudinary
-              resource_type: "image",
+              folder: 'middleman-real-estate/listings',
+              resource_type: 'image',
               transformation: [
-                { width: 1920, crop: "scale" },
-                { quality: "auto:good" },
-                { fetch_format: "auto" },
+                { width: 1920, crop: 'scale' },
+                { quality: 'auto:good' },
+                { fetch_format: 'auto' },
               ],
             },
             (error, result) => {
               if (error) reject(error);
               else resolve(result.secure_url);
-            },
+            }
           )
           .end(buffer);
       });
-    });
 
-    const imageUrls = await Promise.all(uploadPromises);
+      imageUrls.push(url);
+    }
 
     return NextResponse.json({ imageUrls }, { status: 200 });
   } catch (error) {
