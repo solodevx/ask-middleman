@@ -7,7 +7,7 @@ export function Listings() {
   return (
     <section className="panelled overflow-hidden px-5 py-12 lg:px-16 lg:py-16">
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
-        <Title lines={["Available now"]} className="text-[11.4vw] lg:text-[min(6vw,5.6rem)]" />
+        <Title lines={["Available now"]} className="text-[9.5vw] lg:text-[min(3.8vw,3.6rem)]" />
         <p className="max-w-[20rem] leading-relaxed text-white/85">One piece of land, one house and one suite, picked from both businesses.</p>
       </div>
       <ul className="mt-7 grid gap-x-6 gap-y-9 md:grid-cols-3 lg:mt-9">

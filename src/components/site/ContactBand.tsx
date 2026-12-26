@@ -29,14 +29,14 @@ export function ContactBand() {
         <Image src="/placeholders/keys.webp" alt="A hand holding house keys at an open door" fill sizes="(min-width: 1024px) 85vw, 100vw" className="object-cover object-[45%_50%]" />
       </div>
       <div className="relative z-10 px-5 pb-12 lg:py-16 lg:pl-14 lg:pr-16">
-        <Title lines={["Talk to me"]} className="-mt-[8vw] text-[14vw] lg:-ml-[9vw] lg:mt-0 lg:text-[min(7.4vw,7rem)]" />
+        <Title lines={["Talk to me"]} className="mt-9 text-[9.5vw] lg:mt-0 lg:text-[min(3.8vw,3.6rem)]" />
         <form onSubmit={send} noValidate className="mt-8 grid max-w-[42rem] gap-5 sm:grid-cols-2">
           <label className="font-semibold">Your name<input name="name" autoComplete="name" className={field} /></label>
           <label className="font-semibold">Budget (optional)<input name="budget" placeholder="For example ₦5,000,000" className={field} /></label>
           <label className="font-semibold">Looking for
             <select name="kind" className={field}>{kinds.map((kind) => <option key={kind.id} value={kind.one}>{kind.label}</option>)}</select>
           </label>
-          <label className="font-semibold">City
+          <label className="font-semibold">Location
             <select name="city" className={field}>{site.cities.map((city) => <option key={city}>{city}</option>)}</select>
           </label>
           <label className="font-semibold sm:col-span-2">Anything else? (optional)<textarea name="message" rows={3} className={`${field} py-3`} /></label>

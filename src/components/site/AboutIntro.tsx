@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { SocialIcons } from "@/components/site/SocialIcons";
 import { Title } from "@/components/site/Title";
 import { site } from "@/config/site";
 import { about } from "@/data/home";
@@ -20,14 +21,15 @@ export function AboutIntro() {
           />
         </div>
         <div className="relative z-10 px-5 lg:pl-0 lg:pr-16">
-          <Title lines={["About me"]} className="-mt-[8vw] ml-auto text-[15vw] lg:-ml-[7vw] lg:mt-0 lg:text-[min(8vw,7.6rem)]" />
-          <div className="mt-8 grid gap-5 leading-relaxed text-white/85 lg:grid-cols-2 lg:gap-12 lg:pl-[4vw]">
+          <Title lines={["About me"]} className="mt-8 text-[9.5vw] lg:mt-0 lg:pl-[4vw] lg:text-[min(3.8vw,3.6rem)]" />
+          <div className="mt-6 grid gap-5 leading-relaxed text-white/85 lg:grid-cols-2 lg:gap-12 lg:pl-[4vw]">
             <p>{about.first}</p>
             <div>
               <p>{about.second}</p>
               <Link href="/about" className="text-link mt-4 text-white">Read my story</Link>
             </div>
           </div>
+          <SocialIcons className="-ml-3 mt-5 text-clay lg:pl-[4vw]" />
         </div>
       </div>
     </section>

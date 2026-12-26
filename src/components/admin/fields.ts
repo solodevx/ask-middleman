@@ -59,7 +59,7 @@ export const details: Record<ListingType, Field[]> = {
     { name: "make", label: "Make", hint: "Toyota" },
     { name: "model", label: "Model", hint: "Camry" },
     { name: "year", label: "Year", hint: "2020" },
-    { name: "body", label: "Body", options: ["SUV", "Saloon", "Pickup", "Bus"] },
+    { name: "body", label: "Body", options: ["SUV", "Saloon", "Pickup", "Coupe", "Bus"] },
     { name: "mileage", label: "Mileage, km", hint: "45,000" },
     { name: "seats", label: "Seats", hint: "5" },
     { name: "gearbox", label: "Gearbox", options: ["Automatic", "Manual"] },

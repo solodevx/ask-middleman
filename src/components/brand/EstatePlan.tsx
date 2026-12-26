@@ -83,7 +83,7 @@ export function EstatePlan() {
       <div className="self-end">
         <h3 className="font-display text-4xl">{estate.name}</h3>
         <dl className="mt-5 divide-y divide-white/25 border-y border-white/25 [&>div]:flex [&>div]:justify-between [&>div]:gap-6 [&>div]:py-3 [&_dd]:text-right [&_dd]:font-semibold">
-          <div><dt>City</dt><dd>{estate.city}</dd></div>
+          <div><dt>Location</dt><dd>{estate.city}</dd></div>
           <div><dt>Total size</dt><dd>{estate.size}</dd></div>
           <div><dt>Work so far</dt><dd>{estate.stage}</dd></div>
           <div><dt>Price from</dt><dd>{estate.price}</dd></div>

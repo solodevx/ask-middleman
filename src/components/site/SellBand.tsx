@@ -9,7 +9,7 @@ export function SellBand() {
         <Image src="/placeholders/house-pool.webp" alt="Large house with a lit pool at sunset" fill sizes="(min-width: 1024px) 46vw, 100vw" className="object-cover" />
       </div>
       <div className="relative z-10 flex flex-col justify-center px-5 pb-12 lg:py-16 lg:pl-16 lg:pr-0">
-        <Title lines={["Selling", "yours?"]} className="mt-8 text-[17vw] lg:mt-0 lg:text-[min(9vw,8.6rem)]" />
+        <Title lines={["Selling yours?"]} className="mt-9 text-[9.5vw] lg:mt-0 lg:text-[min(3.8vw,3.6rem)]" />
         <p className="mt-6 max-w-[27rem] text-lg leading-relaxed">
           Land, a house or a whole estate: send me the location, the papers you have and your price. I will look at it and tell you if I can sell it.
         </p>

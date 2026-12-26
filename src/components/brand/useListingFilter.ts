@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import type { BrandId } from "@/config/brands";
 import { site } from "@/config/site";
-import { amountFor, dealNames, listingsOf, types, type Deal } from "@/data/listings";
+import { amountFor, carMakes, dealNames, listingsOf, types, type Deal } from "@/data/listings";
 
 export type Filter = { words: string; deal: Deal | ""; make: string; type: string; city: string; max: number; sort: "new" | "low" | "high" };
 const empty: Filter = { words: "", deal: "", make: "", type: "", city: "", max: 0, sort: "new" };
@@ -15,9 +15,11 @@ export function useListingFilter(brand: BrandId) {
     const type = params.get("type") ?? "";
     const city = params.get("city") ?? "";
     const deal = params.get("deal") ?? "";
+    const make = params.get("make") ?? "";
     return {
       ...empty,
       deal: dealNames[brand].find((item) => item.id === deal)?.id ?? "",
+      make: carMakes.find((item) => item.name === make)?.name ?? "",
       type: types[brand].some((item) => item.id === type) ? type : "",
       city: (site.cities as readonly string[]).includes(city) ? city : "",
     };

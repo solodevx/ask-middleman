@@ -31,14 +31,14 @@ export type Enquiry = {
 };
 
 export const sampleListings: Listing[] = [
-  { id: 1, type: "land", title: "Sample plots, 100ft x 100ft", place: "Benin", price: 1000000, per: "per plot", status: "Live", home: true, deals: ["For sale"] },
+  { id: 1, type: "land", title: "Sample plots, 100ft x 100ft", place: "Edo", price: 1000000, per: "per plot", status: "Live", home: true, deals: ["For sale"] },
   { id: 2, type: "house", title: "Sample five-bedroom duplex", place: "Lagos", price: null, per: "", status: "Live", home: true, deals: ["For sale"] },
-  { id: 3, type: "suite", title: "Sample two-bedroom suite", place: "Benin", price: 1000, per: "a night", status: "Live", home: true, deals: ["Short stay"] },
+  { id: 3, type: "suite", title: "Sample two-bedroom suite", place: "Edo", price: 1000, per: "a night", status: "Live", home: true, deals: ["Short stay"] },
   { id: 4, type: "estate", title: "Sample estate, 40 plots left", place: "Ogun", price: 1000000, per: "per plot", status: "Live", home: true, deals: ["For sale"] },
   { id: 5, type: "land", title: "Sample farmland, 10 acres", place: "Ogun", price: 1000000, per: "per acre", status: "Hidden", home: false, deals: ["For sale"] },
-  { id: 6, type: "car", title: "Sample saloon, automatic", place: "Benin", price: 1000000, per: "", status: "Hidden", home: false, deals: ["For sale", "For rent"] },
+  { id: 6, type: "car", title: "Sample saloon, automatic", place: "Edo", price: 1000000, per: "", status: "Hidden", home: false, deals: ["For sale", "For rent"] },
   { id: 7, type: "land", title: "Sample corner plot", place: "Abuja", price: 1000000, per: "", status: "Sold", home: false, deals: ["For sale"] },
-  { id: 8, type: "house", title: "Sample bungalow, newly built", place: "Benin", price: 1000000, per: "", status: "Live", home: false, deals: ["For sale"] },
+  { id: 8, type: "house", title: "Sample bungalow, newly built", place: "Edo", price: 1000000, per: "", status: "Live", home: false, deals: ["For sale"] },
 ];
 
 export const sampleEnquiries: Enquiry[] = [

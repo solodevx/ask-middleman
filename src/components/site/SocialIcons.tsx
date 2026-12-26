@@ -7,13 +7,15 @@ const shapes: Record<string, React.ReactNode> = {
   TikTok: <path d="M14 3.500v11.300a4 4 0 1 1-4-4M14 3.500c.3 2.800 2.200 4.700 5 5" strokeLinecap="round" />,
 };
 
-export function SocialIcons({ className = "" }: { className?: string }) {
+type Props = { className?: string; list?: readonly { label: string; href: string }[]; whatsapp?: string; round?: boolean };
+
+export function SocialIcons({ className = "", list = socials, whatsapp = site.whatsapp, round = false }: Props) {
   return (
     <ul className={`flex gap-2 ${className}`}>
-      {[{ label: "WhatsApp", href: site.whatsapp }, ...socials].map((social) => (
+      {[{ label: "WhatsApp", href: whatsapp }, ...list].map((social) => (
         <li key={social.label}>
-          <a href={social.href} {...newTab} aria-label={social.label} className="flex size-12 items-center justify-center transition-transform hover:-translate-y-1">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden className="size-7">{shapes[social.label]}</svg>
+          <a href={social.href} {...newTab} aria-label={social.label} className={`flex size-12 items-center justify-center transition-[transform,background-color] hover:-translate-y-1 ${round ? "rounded-full border border-current" : ""}`}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden className={round ? "size-5" : "size-7"}>{shapes[social.label]}</svg>
           </a>
         </li>
       ))}

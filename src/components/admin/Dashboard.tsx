@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { AddListing } from "@/components/admin/AddListing";
+import { site } from "@/config/site";
 import {
   listingTypes,
   sampleEnquiries,
@@ -82,7 +83,7 @@ export function Dashboard() {
 
       <main className="min-w-0 px-5 pb-16 pt-6 lg:px-9">
         <p className="mb-6 border border-line px-4 py-3 text-sm text-mist">
-          Preview with sample data. Changes here are not saved yet, and this page is closed on the live site.
+          View only for now. Everything here is sample data. Open any page or the Add listing form to see how it works. Saving comes next, with your own login.
         </p>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h1 className="wide text-3xl">{heading}</h1>
@@ -115,7 +116,7 @@ export function Dashboard() {
               <span className="block font-semibold">Show cars on the website</span>
               <span className="text-sm text-mist">Off means visitors never see the car section.</span>
             </span>
-            <input type="checkbox" role="switch" checked={showCars} onChange={(event) => setShowCars(event.target.checked)} className="size-6 accent-white" />
+            <input type="checkbox" role="switch" disabled={site.adminViewOnly} checked={showCars} onChange={(event) => setShowCars(event.target.checked)} className="size-6 accent-white" />
           </label>
         )}
 
@@ -144,6 +145,7 @@ export function Dashboard() {
                     {item.type !== "car" && <label className="flex min-h-11 cursor-pointer items-center gap-2 text-[15px]">
                       <input
                         type="checkbox"
+                        disabled={site.adminViewOnly}
                         checked={item.home}
                         onChange={(event) =>
                           setListings((all) => all.map((one) => (one.id === item.id ? { ...one, home: event.target.checked } : one)))
@@ -156,6 +158,7 @@ export function Dashboard() {
                       <span aria-hidden className={`size-2.5 rounded-full ${statusDot[item.status]}`} />
                       <span className="sr-only">Status of {item.title}</span>
                       <select
+                        disabled={site.adminViewOnly}
                         value={item.status}
                         onChange={(event) =>
                           setListings((all) => all.map((one) => (one.id === item.id ? { ...one, status: event.target.value as Status } : one)))
@@ -191,8 +194,9 @@ export function Dashboard() {
                     <p className="mt-2 leading-relaxed">{item.message}</p>
                     <button
                       type="button"
+                      disabled={site.adminViewOnly}
                       onClick={() => setEnquiries((all) => all.map((one) => (one.id === item.id ? { ...one, answered: !one.answered } : one)))}
-                      className="mt-2 min-h-11 text-[15px] font-semibold underline underline-offset-4 hover:no-underline"
+                      className="mt-2 min-h-11 text-[15px] font-semibold underline underline-offset-4 hover:no-underline disabled:opacity-60"
                     >
                       {item.answered ? "Mark as waiting" : "Mark as answered"}
                     </button>

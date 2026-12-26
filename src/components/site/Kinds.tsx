@@ -7,7 +7,7 @@ import { kinds } from "@/config/brands";
 export function Kinds() {
   return (
     <section id="looking-for" className="overflow-hidden bg-coal px-5 py-12 lg:px-16 lg:py-16">
-      <Title lines={["Find your", "place"]} className="text-[13vw] lg:text-[min(6vw,5.6rem)]" />
+      <Title lines={["Find your place"]} className="text-[9.5vw] lg:text-[min(3.8vw,3.6rem)]" />
       <div className="kinds mt-7 lg:mt-9">
         {kinds.map((kind) => (
           <Link key={kind.id} href={kind.href} className="kind group">

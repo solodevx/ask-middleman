@@ -5,7 +5,7 @@ import { questions } from "@/data/home";
 export function Questions() {
   return (
     <section className="overflow-hidden bg-ash px-5 py-12 lg:grid lg:grid-cols-[36vw_1fr] lg:gap-10 lg:px-16 lg:py-16">
-      <Title lines={["Ask me", "first"]} className="self-start text-[14vw] lg:text-[min(6.6vw,6.2rem)]" />
+      <Title lines={["Ask me first"]} className="self-start text-[9.5vw] lg:text-[min(3.8vw,3.6rem)]" />
       <div className="mt-7 border-t border-line lg:mt-0">
         {questions.map((item) => (
           <details key={item.question} name="questions" className="group border-b border-line">

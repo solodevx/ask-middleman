@@ -6,7 +6,7 @@ export const about = {
   first:
     "People come to me with a budget and a question. I find the property, go through the papers with them, take them to see it, and stay until it is settled.",
   second:
-    "I work in Benin, Lagos, Abuja and Ogun. The Exclusive Middleman is for land and estates. D'Orvane Suites is for suites, apartments and houses.",
+    "I work in Edo, Lagos, Abuja and Ogun. The Exclusive Middleman is for land and estates. D'Orvane Suites is for suites, apartments and houses.",
 };
 
 export const questions = [

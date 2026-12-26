@@ -5,7 +5,7 @@ import { states } from "@/data/states";
 type Props = { counts: Record<string, number>; city: string; onPick: (city: string) => void };
 
 // Lagos and Ogun sit close together, so their labels are pulled apart
-const label: Record<string, [number, number]> = { Lagos: [70, 512], Ogun: [58, 392], Benin: [205, 455], Abuja: [292, 312] };
+const label: Record<string, [number, number]> = { Lagos: [70, 512], Ogun: [58, 392], Edo: [205, 455], Abuja: [292, 312] };
 
 export function NigeriaMap({ counts, city, onPick }: Props) {
   return (

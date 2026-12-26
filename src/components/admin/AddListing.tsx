@@ -42,6 +42,7 @@ export function AddListing({ startType, onClose, onAdd }: Props) {
 
   function save(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (site.adminViewOnly) return;
     const form = new FormData(event.currentTarget);
     const read = (name: string) => String(form.get(name) ?? "").trim();
     const title = read("title");
@@ -120,7 +121,7 @@ export function AddListing({ startType, onClose, onAdd }: Props) {
         <fieldset className={part}>
           <legend className={partTitle}>Location</legend>
           <div className="clear-both grid gap-4 sm:grid-cols-2">
-            <label className="block"><span className="mb-2 block font-semibold">City</span><select name="place" className={field}>{site.cities.map((city) => <option key={city}>{city}</option>)}</select></label>
+            <label className="block"><span className="mb-2 block font-semibold">State</span><select name="place" className={field}>{site.cities.map((city) => <option key={city}>{city}</option>)}</select></label>
             <label className="block"><span className="mb-2 block font-semibold">Area visitors see</span><input name="area" className={field} placeholder={type === "car" ? "Showroom" : "Off the airport road"} /></label>
             <label className="block sm:col-span-2">
               <span className="mb-1 block font-semibold">Exact address, private</span>
@@ -195,7 +196,8 @@ export function AddListing({ startType, onClose, onAdd }: Props) {
           {type !== "car" && <Switch name="home" label="Also show it on the Ask Middleman home page" />}
         </div>
         <p aria-live="polite" className="text-[#ffb4a6]">{error}</p>
-        <button type="submit" className="min-h-12 w-full bg-white font-semibold text-ink hover:bg-stone">Save listing</button>
+        {site.adminViewOnly && <p className="text-mist">View only for now, so this form cannot save yet.</p>}
+        <button type="submit" disabled={site.adminViewOnly} className="min-h-12 w-full bg-white font-semibold text-ink hover:bg-stone disabled:opacity-50">Save listing</button>
       </form>
     </dialog>
   );

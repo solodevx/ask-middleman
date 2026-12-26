@@ -1,16 +1,21 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import { Suspense, useState } from "react";
+import { CarRow } from "@/components/brand/CarRow";
 import { SearchBar } from "@/components/brand/SearchBar";
 import { useListingFilter } from "@/components/brand/useListingFilter";
 import { newTab, whatsappMessage } from "@/config/brands";
-import { allSamples, hrefOf, listingsOf, priceOf, rentPrice, types } from "@/data/listings";
+import { carMakes, types } from "@/data/listings";
 
-const makes = [...new Set(listingsOf("cars").map((item) => item.car!.make))];
-const first = 7;
+const first = 8;
+const doors = [
+  { make: "Toyota", image: "/placeholders/car-land-cruiser.webp", focus: "46% 50%" },
+  { make: "Mercedes-Benz", image: "/placeholders/car-glc.webp", focus: "52% 50%" },
+  { make: "Lexus", image: "/placeholders/car-lx570.webp", focus: "72% 50%" },
+  { make: "Porsche", image: "/placeholders/car-macan.webp", focus: "50% 50%" },
+];
 
 export function CarBrowser() {
   return <Suspense fallback={<div className="min-h-svh" />}><Browser /></Suspense>;
@@ -22,52 +27,63 @@ function Browser() {
   const list = active || all ? shown : shown.slice(0, first);
   const pills = [{ id: "", label: "All" }, ...types.cars];
 
+  function pickMake(make: string) {
+    set({ make });
+    document.getElementById("results")?.scrollIntoView({ behavior: "smooth" });
+  }
+
   return (
     <>
-      <div className="search-wrap"><SearchBar brand="cars" filter={filter} set={set} /></div>
-      <ul className="make-row" aria-label="Makes">
-        {makes.map((make) => (
-          <li key={make}><button type="button" aria-pressed={filter.make === make} onClick={() => set({ make: filter.make === make ? "" : make })}>{make}</button></li>
-        ))}
-      </ul>
-
-      <section id="results" className="scroll-mt-20 px-5 pb-14 pt-10 lg:px-16 lg:pb-20 lg:pt-14">
-        <div className="mx-auto max-w-[40rem] text-center">
-          <h2 className="car-title">Our cars</h2>
-          <p className="mt-3 text-lg text-(--soft)">The cars Nigerians ask for most. Buy one, or take it for a day.</p>
-        </div>
-        <div className="mt-6 flex flex-wrap justify-center gap-2" role="group" aria-label="Body type">
-          {pills.map((pill) => <button key={pill.id} type="button" aria-pressed={filter.type === pill.id} onClick={() => set({ type: pill.id })} className="pill">{pill.label}</button>)}
-        </div>
-        <p aria-live="polite" className="sr-only">{shown.length} cars</p>
-        <ul className="fleet">
-          {list.map((item) => (
-            <li key={item.slug} className="fleet-item">
-              <Link href={hrefOf(item)} className="group block">
-                <span className="fleet-picture">
-                  <Image src={item.images[0]} alt="" fill sizes="(min-width: 1100px) 32vw, (min-width: 700px) 48vw, 92vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
-                  <span className="absolute left-3 top-3 flex gap-1.5 text-sm font-semibold">
-                    {item.deals.map((deal) => <span key={deal} className="rounded-full bg-white px-3 py-1 text-ink">{deal === "sale" ? "Sale" : "Rent"}</span>)}
-                  </span>
-                </span>
-                <span className="mt-3 block text-lg font-bold leading-snug">{item.title}</span>
-                <span className="block tabular-nums">{priceOf(item)}{item.price !== null && item.deals.includes("rent") && <span className="block text-(--soft)">or {rentPrice(item)}</span>}</span>
-                <span className="block text-[15px] text-(--soft)">{item.car!.year}, {item.city}{allSamples && ", sample"}</span>
-              </Link>
+      <div className="logo-row">
+        <ul aria-label="Choose a make">
+          {carMakes.map((make) => (
+            <li key={make.name}>
+              <button type="button" aria-pressed={filter.make === make.name} aria-label={`Show ${make.name}`} title={make.name} onClick={() => pickMake(make.name)}>
+                <Image src={`/logos/${make.logo}.webp`} alt="" width={130} height={75} unoptimized className="h-9 w-auto max-w-20 object-contain lg:h-11 lg:max-w-24" />
+              </button>
             </li>
           ))}
         </ul>
+        <button type="button" onClick={() => pickMake("")} aria-label="Show every make" className="logo-all"><ArrowRight aria-hidden className="size-6" /></button>
+      </div>
+
+      <div className="search-wrap car-search"><SearchBar brand="cars" filter={filter} set={set} /></div>
+
+      <section className="px-5 pt-14 lg:px-16 lg:pt-20">
+        <h2 className="car-title">Start with a name</h2>
+        <ul className="car-doors">
+          {doors.map((door) => (
+            <li key={door.make}>
+              <button type="button" onClick={() => pickMake(door.make)} className="car-door group">
+                <Image src={door.image} alt="" fill sizes="(min-width: 900px) 46vw, 90vw" style={{ objectPosition: door.focus }} className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                <span className="car-door-name">{door.make}</span>
+                <span className="car-door-arrow"><ArrowUpRight aria-hidden className="size-5" /></span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="results" className="mt-14 scroll-mt-16 bg-[#f2f3f5] px-5 py-14 lg:mt-20 lg:px-16 lg:py-20">
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
+          <h2 className="car-title">{filter.make || "Cars people ask for"}</h2>
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Body type">
+            {pills.map((pill) => <button key={pill.id} type="button" aria-pressed={filter.type === pill.id} onClick={() => set({ type: pill.id })} className="pill">{pill.label}</button>)}
+          </div>
+        </div>
+        <p aria-live="polite" className="sr-only">{shown.length} cars</p>
+        <div className="mt-8"><CarRow cars={list} rent={filter.deal === "rent"} grid /></div>
         {shown.length === 0 && (
-          <div className="mt-10 text-center">
-            <p className="text-xl font-semibold">No car matches that yet.</p>
+          <div className="border border-(--rule) bg-white p-8">
+            <p className="text-xl font-bold">No car matches that yet.</p>
             <a href={whatsappMessage("Hello, I'm looking for a car I did not see on Pointier Autos: ")} {...newTab} className="button button-theme mt-5">Ask us to find it</a>
           </div>
         )}
-        <div className="mt-9 text-center">
+        <div className="mt-8 flex justify-end">
           {active ? (
-            <button type="button" onClick={clear} className="text-link">Clear the search</button>
+            <button type="button" onClick={clear} className="button button-theme">Show every car</button>
           ) : (
-            <button type="button" onClick={() => setAll((now) => !now)} aria-expanded={all} className="show-all">{all ? "Show fewer" : `Show all ${shown.length} cars`} <ArrowRight aria-hidden className={`size-5 transition-transform ${all ? "-rotate-90" : ""}`} /></button>
+            <button type="button" onClick={() => setAll((now) => !now)} aria-expanded={all} className="button button-theme gap-2">{all ? "Show fewer" : `View all ${shown.length}`} <ArrowRight aria-hidden className="size-4" /></button>
           )}
         </div>
       </section>

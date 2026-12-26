@@ -8,7 +8,7 @@ export const aboutPage = {
   ],
   closing: "Ask me first. It costs you nothing, and it can save you everything.",
   points: [
-    { title: "Where I am", text: "Benin, Lagos, Abuja and Ogun. If you are somewhere else, send me a message and we will find a way." },
+    { title: "Where I am", text: "Edo, Lagos, Abuja and Ogun. If you are somewhere else, send me a message and we will find a way." },
     { title: "Who I work with", text: "People buying their first land, families looking for a home, and owners who want to sell." },
     { title: "How to start", text: "Send me one message with your city and your budget. That's enough for me to begin." },
   ],

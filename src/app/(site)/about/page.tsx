@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { PlaceholderTag } from "@/components/site/PlaceholderTag";
+import { Signature } from "@/components/site/Signature";
 import { SocialIcons } from "@/components/site/SocialIcons";
 import { newTab } from "@/config/brands";
 import { site } from "@/config/site";
@@ -33,7 +34,7 @@ export default function AboutPage() {
             <div className="mt-8 max-w-[33rem] space-y-4 leading-relaxed text-white/90">
               {aboutPage.text.map((line) => <p key={line}>{line}</p>)}
             </div>
-            <Image src="/placeholders/signature.svg" alt={`Signature of ${site.owner}`} width={2955} height={1110} unoptimized className="me-sign" />
+            <Signature name={site.owner} className="mt-7 w-60 text-[#e9e9f2] lg:w-72" />
             <SocialIcons className="-ml-3 mt-6 text-clay" />
           </div>
         </div>

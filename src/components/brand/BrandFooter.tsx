@@ -1,61 +1,68 @@
-import Image from "next/image";
+import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
+import { HouseFooter, Places } from "@/components/brand/HouseFooter";
 import { LogoM } from "@/components/site/LogoM";
-import { brandById, brands, newTab, whatsappMessage, type BrandId } from "@/config/brands";
+import { SocialIcons } from "@/components/site/SocialIcons";
+import { brandById, newTab, whatsappMessage, type BrandId } from "@/config/brands";
 import { site } from "@/config/site";
+import { carMakes } from "@/data/listings";
 
-const line: Record<BrandId, string> = {
-  land: "Come and stand on it before you pay.",
-  stay: "Welcome home.",
-  cars: "Bring your mechanic.",
-};
-const social: Record<BrandId, { label: string; href: string }[]> = {
-  land: [
-    { label: "Instagram", href: "https://www.instagram.com/exclusivemiddleman.ng" },
-    { label: "TikTok", href: "https://www.tiktok.com/@theexclusivemiddleman.ng" },
-  ],
-  stay: [{ label: "Instagram", href: "https://www.instagram.com/dorvanesuites.ng" }],
-  cars: [],
-};
-const link = "inline-flex min-h-10 items-center underline-offset-4 hover:underline";
+const link = "flex min-h-11 w-fit items-center gap-3 underline-offset-4 hover:underline";
 
+// Every business closes its own page in its own way
 export function BrandFooter({ brand }: { brand: BrandId }) {
-  const others = brands.filter((item) => item.id !== brand);
-  if (brand === "cars") {
-    return (
-      <footer className="px-5 pb-8 lg:px-16">
-        <div className="grid gap-8 border-t border-(--rule) pt-8 sm:grid-cols-3">
-          <p className="text-2xl font-extrabold tracking-tight">Pointier Autos</p>
-          <ul>
-            <li><Link href="/" className={link}>Ask Middleman</Link></li>
-            {others.map((item) => <li key={item.id}><Link href={item.href} className={link}>{item.name}</Link></li>)}
-          </ul>
-          <ul>
-            <li><a href={`tel:+${site.phoneInternational}`} className={link}>{site.phone}</a></li>
-            <li><Link href="/contact" className={link}>Contact</Link></li>
-          </ul>
-        </div>
-        <p className="mt-8 text-sm text-(--soft)">{site.company}, {site.companyNumber}</p>
-      </footer>
-    );
-  }
+  if (brand === "stay") return <HouseFooter />;
+  return brand === "land" ? <LandFooter /> : <CarFooter />;
+}
+
+function Reach() {
   return (
-    <footer className="brand-footer" data-brand={brand}>
-      <div className="px-5 pt-16 lg:px-16 lg:pt-24">
-        {brand === "land" && <LogoM className="mb-10 h-20 w-auto lg:h-24" />}
-        {brand === "stay" && <Image src="/brand/dorvane-suites.webp" alt="D'Orvane Suites" width={552} height={312} className="mx-auto mb-10 h-36 w-auto lg:h-44" />}
-        <div className={brand === "stay" ? "text-center" : ""}>
-          <p className="font-display text-[11vw] leading-none lg:text-[min(6vw,5.6rem)]">{line[brand]}</p>
-          <a href={whatsappMessage(brandById[brand].ask)} {...newTab} className="button mt-8">Ask on WhatsApp</a>
+    <ul>
+      <li><a href={`tel:+${site.phoneInternational}`} className={link}><Phone aria-hidden className="size-4" />{site.phone}</a></li>
+      <li><a href={`mailto:${site.email}`} className={`${link} break-all`}><Mail aria-hidden className="size-4 shrink-0" />{site.email}</a></li>
+      <li className={link}><MapPin aria-hidden className="size-4 shrink-0" /><Places /></li>
+    </ul>
+  );
+}
+
+function LandFooter() {
+  const brand = brandById.land;
+  return (
+    <footer className="land-footer">
+      <div className="grid gap-12 px-5 pb-12 pt-16 lg:grid-cols-[auto_1fr_auto] lg:gap-[7vw] lg:px-16 lg:pt-20">
+        <LogoM className="h-32 w-auto text-[#cfe7d2] lg:h-52" />
+        <div>
+          <p className="font-display text-4xl leading-[1.1] lg:text-5xl">Come and stand on it before you pay.</p>
+          <a href={whatsappMessage(brand.ask)} {...newTab} className="button mt-7">Book a visit</a>
+          <nav aria-label="Footer" className="mt-8"><ul className="flex flex-wrap gap-x-7">{brand.menu.map((item) => <li key={item.href}><Link href={item.href} className={link}>{item.label}</Link></li>)}</ul></nav>
         </div>
-        <div className={`mt-14 flex flex-wrap gap-x-10 gap-y-1 border-t border-white/25 pt-5 ${brand === "stay" ? "justify-center" : ""}`}>
-          <Link href="/" className={link}>Ask Middleman</Link>
-          {others.map((item) => <Link key={item.id} href={item.href} className={link}>{item.name}</Link>)}
-          <Link href="/contact" className={link}>Contact</Link>
-          <a href={`tel:+${site.phoneInternational}`} className={link}>{site.phone}</a>
-          {social[brand].map((item) => <a key={item.label} href={item.href} {...newTab} className={link}>{item.label}</a>)}
+        <div><Reach /><SocialIcons round list={brand.socials} whatsapp={whatsappMessage(brand.ask)} className="mt-5" /></div>
+      </div>
+      <div className="flex flex-col gap-1 border-t border-white/20 px-5 py-4 text-sm sm:flex-row sm:items-center sm:justify-between lg:px-16">
+        <p>{site.company}, {site.companyNumber}</p>
+        <Link href="/" className={link}>Part of Ask Middleman</Link>
+      </div>
+    </footer>
+  );
+}
+
+function CarFooter() {
+  const brand = brandById.cars;
+  return (
+    <footer className="car-footer">
+      <div className="grid gap-10 px-5 pb-10 pt-14 sm:grid-cols-2 lg:grid-cols-[1.7fr_1fr_1fr_1.2fr] lg:px-16 lg:pt-20">
+        <div>
+          <p className="car-title max-w-[20rem]">Know the car you want?</p>
+          <a href={whatsappMessage("Hello, I'm looking for a car. My budget is: ")} {...newTab} className="button mt-6 gap-2">Tell us <ArrowUpRight aria-hidden className="size-4" /></a>
         </div>
-        <p className={`pb-8 pt-5 text-sm opacity-80 ${brand === "stay" ? "text-center" : ""}`}>{site.company}, {site.companyNumber}</p>
+        <nav aria-label="Footer"><ul>{brand.menu.map((item) => <li key={item.href}><Link href={item.href} className={link}>{item.label}</Link></li>)}</ul></nav>
+        <ul>{carMakes.slice(0, 5).map((make) => <li key={make.name}><Link href={`/pointier-autos?make=${encodeURIComponent(make.name)}#results`} className={link}>{make.name}</Link></li>)}</ul>
+        <div><Reach /><SocialIcons round list={brand.socials} whatsapp={whatsappMessage(brand.ask)} className="mt-4" /></div>
+      </div>
+      <p aria-hidden className="car-word">Pointier</p>
+      <div className="relative flex flex-col gap-1 bg-black px-5 py-4 text-sm text-white/80 sm:flex-row sm:items-center sm:justify-between lg:px-16">
+        <p>{site.company}, {site.companyNumber}</p>
+        <Link href="/" className={link}>Part of Ask Middleman</Link>
       </div>
     </footer>
   );

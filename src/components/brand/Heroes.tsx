@@ -1,23 +1,23 @@
 import Image from "next/image";
-import { site } from "@/config/site";
 import { listingsOf, money } from "@/data/listings";
 
-// Both are kept. src/config/site.ts says which one is showing
-const landPictures = {
-  valley: { src: "/placeholders/land-valley-front.webp", alt: "Open land and farmland below red hills", width: 1371, height: 465 },
-  village: { src: "/placeholders/land-village-front.webp", alt: "A road running through palm forest to a Nigerian village", width: 1371, height: 642 },
-};
+// Add more here and they join the draw
+const landPictures = [
+  { name: "valley", src: "/placeholders/land-valley-front.webp", alt: "Open land and farmland below red hills", width: 1371, height: 465 },
+  { name: "village", src: "/placeholders/land-village-front.webp", alt: "A road running through palm forest to a Nigerian village", width: 1371, height: 642 },
+];
+const anyPicture = () => landPictures[Math.floor(Math.random() * landPictures.length)];
 
 export function LandHero() {
-  const picture = landPictures[site.landPicture];
+  const picture = anyPicture();
   return (
-    <section className="land-hero" data-picture={site.landPicture}>
+    <section className="land-hero" data-picture={picture.name}>
       <div className="cloud cloud-1" aria-hidden />
       <div className="cloud cloud-2" aria-hidden />
       <div className="cloud cloud-3" aria-hidden />
       <h1 className="big-word">
         <span className="big-word-top">The Exclusive Middleman</span>
-        <span className="block">Land</span>
+        <span className="block big-word-land">Land</span>
       </h1>
       <Image src={picture.src} alt={picture.alt} width={picture.width} height={picture.height} priority sizes="100vw" className="hero-front" />
       <div className="cloud cloud-4" aria-hidden />

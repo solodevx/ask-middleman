@@ -4,7 +4,7 @@ import { Search } from "lucide-react";
 import type { Filter } from "@/components/brand/useListingFilter";
 import type { BrandId } from "@/config/brands";
 import { site } from "@/config/site";
-import { budgets, dealNames, listingsOf, money, types, type Deal } from "@/data/listings";
+import { budgets, carMakes, dealNames, money, types, type Deal } from "@/data/listings";
 
 const placeholder: Record<BrandId, string> = {
   land: "Try fenced, or airport",
@@ -16,7 +16,6 @@ const budgetName: Record<Deal, Record<BrandId, string>> = {
   rent: { land: "Budget", stay: "Rent a year", cars: "Rent a day" },
   stay: { land: "Budget", stay: "Price a night", cars: "Budget" },
 };
-const makes = [...new Set(listingsOf("cars").map((item) => item.car!.make))];
 
 type Props = { brand: BrandId; filter: Filter; set: (change: Partial<Filter>) => void };
 
@@ -51,7 +50,7 @@ export function SearchBar({ brand, filter, set }: Props) {
             <span>Make</span>
             <select value={filter.make} onChange={(event) => set({ make: event.target.value })}>
               <option value="">All makes</option>
-              {makes.map((make) => <option key={make}>{make}</option>)}
+              {carMakes.map((make) => <option key={make.name}>{make.name}</option>)}
             </select>
           </label>
         ) : (
@@ -64,9 +63,9 @@ export function SearchBar({ brand, filter, set }: Props) {
           </label>
         )}
         <label className="search-field">
-          <span>City</span>
+          <span>Location</span>
           <select value={filter.city} onChange={(event) => set({ city: event.target.value })}>
-            <option value="">All cities</option>
+            <option value="">All locations</option>
             {site.cities.map((city) => <option key={city}>{city}</option>)}
           </select>
         </label>

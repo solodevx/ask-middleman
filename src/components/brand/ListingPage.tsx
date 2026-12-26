@@ -27,7 +27,7 @@ export async function ListingPage({ brand, params }: { brand: BrandId } & SlugPr
   const more = listingsOf(brand)
     .filter((other) => other.slug !== item.slug && !other.sold)
     .sort((a, b) => Number(b.type === item.type) - Number(a.type === item.type))
-    .slice(0, 3);
+    .slice(0, 6);
   const back = <Link href={brandById[brand].href} className="inline-flex min-h-11 items-center gap-2 underline-offset-4 hover:underline"><ArrowLeft aria-hidden className="size-4" /> Back to {brandById[brand].short}</Link>;
   const others = listingsOf("cars").filter((other) => other.slug !== item.slug).sort((a, b) => Number(b.type === item.type) - Number(a.type === item.type));
 
@@ -38,7 +38,8 @@ export async function ListingPage({ brand, params }: { brand: BrandId } & SlugPr
       <div className={`grid gap-x-14 gap-y-10 lg:grid-cols-[1fr_25rem] ${item.car ? "mt-10 lg:mt-14" : "mt-3"}`}>
         {!item.car && <Gallery images={item.images} title={item.title} />}
         <div className={item.car ? "order-2 lg:order-none" : "lg:col-start-1"}>
-          <p className="max-w-[42rem] text-xl leading-relaxed">{item.about}</p>
+          <h2 className="font-display text-3xl">Description</h2>
+          <p className="mt-4 max-w-[42rem] text-lg leading-relaxed">{item.about}</p>
           <dl className="mt-10 border-t border-(--rule)">
             {item.facts.map(([name, value]) => (
               <div key={name} className="grid grid-cols-[9rem_1fr] gap-4 border-b border-(--rule) py-3.5 sm:grid-cols-[14rem_1fr]">
